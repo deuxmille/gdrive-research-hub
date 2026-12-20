@@ -1,0 +1,33 @@
+# X Watchlist Template (optional collector)
+# Copy to config/watchlist.yaml or manage via CLI:
+#   uv run grh watchlist add @alice_research @bob_systems --category ai_research --priority high
+#   uv run grh watchlist list
+#   uv run grh watchlist refresh --no-llm --max-hops 1
+
+authors:
+  - handle: alice_research
+    category: ai_research
+    priority: high
+    max_hops: 1
+    include_replies: true
+    enabled: true
+    note: "LLM evaluation benchmarks and retrieval systems"
+    added_at: ""
+
+  - handle: bob_systems
+    category: systems_infra
+    priority: high
+    max_hops: 1
+    include_replies: true
+    enabled: true
+    note: "Rust async runtimes, profiling, and storage engines"
+    added_at: ""
+
+  - handle: carol_data
+    category: data_methods
+    priority: normal
+    max_hops: 1
+    include_replies: true
+    enabled: true
+    note: "Causal inference, time-series validation, and data pipelines"
+    added_at: ""

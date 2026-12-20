@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gdrive-research-hub"
+version = "0.1.0"
+description = "Zero-API-cost personal research hub: curate local PKM and multi-source intel into lossless Google Docs + original media on Google Drive for Gemini App and NotebookLM co-research."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pydantic>=2.8.0",
+    "pyyaml>=6.0.1",
+    "python-dotenv>=1.0.1",
+    "httpx[socks]>=0.27.0",
+    "pysocks>=1.7.1",
+    "playwright>=1.48.0",
+    "trafilatura>=1.12.0",
+    "pypdf>=5.0.0",
+    "markdown-it-py>=3.0.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+grh = "grh.cli:app"
+gdrive-research-hub = "grh.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

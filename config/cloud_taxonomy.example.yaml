@@ -1,0 +1,87 @@
+# Cloud-First 9-Domain Taxonomy & Curation Rules for Research_Cloud
+# Copy to config/cloud_taxonomy.yaml to customize (gitignored).
+# Source: local PKM vault (strictly read-only during sync); Target: gdrive:Research_Cloud/
+
+cloud_domains:
+  - 00_Index
+  - 01_Research
+  - 02_Engineering
+  - 03_Case_Studies
+  - 04_External_Library
+  - 05_Intel_Batches
+  - 06_Entity_Dossiers
+  - 07_Archive
+  - 08_Gemini_Workspace
+
+managed_sync_domains:
+  - 01_Research
+  - 02_Engineering
+  - 03_Case_Studies
+  - 04_External_Library
+  - 07_Archive
+
+# Declarative guard list: these local paths can NEVER be staged or uploaded.
+forbidden_sources:
+  - 00_Meta
+  - 02_Daily
+  - 05_Resources/private
+  - 05_Resources/journal
+
+legacy_migrations:
+  00_Catalog: 00_Index
+  02_Topic_Batches: 05_Intel_Batches
+  03_Entity_Dossiers: 06_Entity_Dossiers
+  04_Gemini_Workspace: 08_Gemini_Workspace
+
+legacy_remove_if_empty:
+  - 01_PKM_Mirror
+
+global_exclude_globs:
+  - ".git/**"
+  - ".obsidian/**"
+  - ".trash/**"
+  - "__pycache__/**"
+  - "node_modules/**"
+  - "*.parquet"
+  - "*.feather"
+  - "*.db"
+  - "*.sqlite"
+  - "*.sqlite3"
+  - "*.zip"
+  - "*.tar.gz"
+  - "*.gz"
+  - "*.bak*"
+  - "*.log"
+  - "*.patch"
+  - "*.pem"
+  - "*.key"
+  - ".env*"
+  - "*rclone*.conf"
+  - "*cookies*"
+
+max_file_bytes: 20000000       # 20 MB hard cap
+max_data_file_bytes: 5000000   # 5 MB cap for .json/.jsonl/.csv/.tsv/.xml
+
+rules:
+  - name: core_research
+    source: 05_Resources/research
+    target: 01_Research/core
+    exclude_globs:
+      - "private/**"
+      - "drafts/**"
+
+  - name: engineering_notes
+    source: 05_Resources/engineering
+    target: 02_Engineering/notes
+
+  - name: case_studies
+    source: 05_Resources/case_studies
+    target: 03_Case_Studies
+
+  - name: external_clippings
+    source: 05_Resources/clippings
+    target: 04_External_Library
+
+  - name: archive_reports
+    source: 05_Resources/archive
+    target: 07_Archive

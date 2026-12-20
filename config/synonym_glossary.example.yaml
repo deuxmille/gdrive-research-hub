@@ -1,0 +1,313 @@
+# General-Purpose Bidirectional EN <-> ZH Research & Engineering Synonym Glossary
+# Copy to config/synonym_glossary.yaml to customize (gitignored).
+# For domain-specific presets, see presets/ (e.g., presets/quant_infra/synonym_glossary.yaml).
+#
+# Optional declarative filtering blocks (disabled by default):
+# off_topic_demote_terms: []
+# core_domain_terms: []
+
+groups:
+  # ============================================================
+  # 1. AI & Applied Research (AI 与应用研究)
+  # ============================================================
+  - id: llm_inference
+    domain: ai_research
+    terms:
+      - llm inference
+      - kv cache
+      - speculative decoding
+      - quantization
+      - prefill
+      - decode latency
+      - throughput
+      - 大模型推理
+      - 键值缓存
+      - 量化
+      - 投机解码
+      - 吞吐量
+
+  - id: rag_retrieval
+    domain: ai_research
+    terms:
+      - rag
+      - retrieval augmented generation
+      - hybrid search
+      - bm25
+      - reranker
+      - embedding
+      - vector search
+      - 检索增强生成
+      - 混合检索
+      - 重排
+      - 向量检索
+      - 语义检索
+
+  - id: agent_workflows
+    domain: ai_research
+    terms:
+      - ai agent
+      - tool use
+      - function calling
+      - multi-agent
+      - workflow orchestration
+      - context engineering
+      - 智能体
+      - 工具调用
+      - 多智能体
+      - 工作流编排
+      - 上下文工程
+
+  - id: evaluation_benchmarks
+    domain: ai_research
+    terms:
+      - benchmark
+      - ablation
+      - eval harness
+      - regression test
+      - leaderboard
+      - hallucination
+      - 基准测试
+      - 消融实验
+      - 评测框架
+      - 回归测试
+      - 幻觉
+
+  - id: fine_tuning_alignment
+    domain: ai_research
+    terms:
+      - fine-tuning
+      - lora
+      - rlhf
+      - dpo
+      - grpo
+      - post-training
+      - distillation
+      - 微调
+      - 后训练
+      - 蒸馏
+      - 对齐
+
+  - id: multimodal_models
+    domain: ai_research
+    terms:
+      - multimodal
+      - vision language model
+      - vlm
+      - ocr
+      - document parsing
+      - audio transcription
+      - 多模态
+      - 视觉语言模型
+      - 文档解析
+      - 语音转写
+
+  # ============================================================
+  # 2. Systems & Software Infrastructure (系统与工程基建)
+  # ============================================================
+  - id: distributed_systems
+    domain: systems_infra
+    terms:
+      - distributed systems
+      - consensus
+      - raft
+      - idempotency
+      - backpressure
+      - replication
+      - sharding
+      - 分布式系统
+      - 一致性协议
+      - 幂等性
+      - 背压
+      - 分片
+
+  - id: lockfree_concurrency
+    domain: systems_infra
+    terms:
+      - lock-free
+      - lock free
+      - ring buffer
+      - spsc
+      - mpsc
+      - false sharing
+      - cache line
+      - race condition
+      - 无锁并发
+      - 环形缓冲区
+      - 伪共享
+      - 缓存行
+      - 竞态条件
+
+  - id: storage_engines
+    domain: systems_infra
+    terms:
+      - storage engine
+      - lsm tree
+      - b-tree
+      - wal
+      - sqlite
+      - duckdb
+      - parquet
+      - columnar storage
+      - 存储引擎
+      - 预写日志
+      - 列式存储
+      - 时序数据库
+
+  - id: profiling_observability
+    domain: systems_infra
+    terms:
+      - profiling
+      - flamegraph
+      - perf
+      - p99 latency
+      - tail latency
+      - histogram
+      - tracing
+      - 性能剖析
+      - 火焰图
+      - 尾延迟
+      - 链路追踪
+
+  - id: network_protocols
+    domain: systems_infra
+    terms:
+      - websocket
+      - grpc
+      - http3
+      - quic
+      - tls
+      - kernel bypass
+      - rtt
+      - 长连接
+      - 协议优化
+      - 内核旁路
+      - 往返延迟
+
+  - id: rust_systems
+    domain: systems_infra
+    terms:
+      - rust
+      - tokio
+      - zero-copy
+      - zero copy
+      - async runtime
+      - memory layout
+      - 零拷贝
+      - 内存布局
+      - 异步运行时
+
+  - id: python_perf
+    domain: systems_infra
+    terms:
+      - polars
+      - numba
+      - cython
+      - pyo3
+      - arrow
+      - simd
+      - vectorization
+      - 向量化
+      - 性能优化
+
+  - id: security_privacy
+    domain: systems_infra
+    terms:
+      - dlp
+      - data loss prevention
+      - sandboxing
+      - secret management
+      - oauth
+      - threat model
+      - 隐私防护
+      - 沙箱隔离
+      - 密钥管理
+      - 威胁建模
+
+  # ============================================================
+  # 3. Data & Research Methods (数据与研究方法论)
+  # ============================================================
+  - id: experimental_design
+    domain: data_methods
+    terms:
+      - experimental design
+      - hypothesis test
+      - confidence interval
+      - statistical power
+      - p-value
+      - replication crisis
+      - 实验设计
+      - 假设检验
+      - 置信区间
+      - 统计功效
+
+  - id: causal_inference
+    domain: data_methods
+    terms:
+      - causal inference
+      - confounder
+      - instrumental variable
+      - difference in differences
+      - propensity score
+      - 因果推断
+      - 混淆变量
+      - 工具变量
+      - 双重差分
+
+  - id: time_series
+    domain: data_methods
+    terms:
+      - time series
+      - forecasting
+      - walk-forward
+      - out of sample
+      - regime shift
+      - data leakage
+      - lookahead bias
+      - 时间序列
+      - 样本外
+      - 滚动验证
+      - 数据泄漏
+      - 未来函数
+
+  - id: knowledge_graphs
+    domain: data_methods
+    terms:
+      - knowledge graph
+      - pkm
+      - personal knowledge management
+      - llm wiki
+      - obsidian
+      - zettelkasten
+      - backlinks
+      - 知识图谱
+      - 个人知识库
+      - 双链笔记
+
+  - id: data_pipelines
+    domain: data_methods
+    terms:
+      - data pipeline
+      - etl
+      - incremental sync
+      - deduplication
+      - schema evolution
+      - idempotent pipeline
+      - 数据管线
+      - 增量同步
+      - 去重
+      - 模式演进
+
+  - id: information_retrieval
+    domain: data_methods
+    terms:
+      - information retrieval
+      - tf-idf
+      - inverted index
+      - query expansion
+      - synonym glossary
+      - recall precision
+      - 信息检索
+      - 倒排索引
+      - 查询扩展
+      - 召回率
+      - 精确率

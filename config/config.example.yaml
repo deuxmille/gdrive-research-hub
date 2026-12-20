@@ -1,0 +1,88 @@
+# gdrive-research-hub (grh) configuration template
+# Copy to config/config.yaml for local overrides (config/config.yaml is gitignored).
+
+paths:
+  data_dir: data
+  state_db: data/state/crawl_state.sqlite
+  staging_dir: data/staging
+  entities_dir: data/entities
+  media_dir: data/media
+  glossary_path: config/synonym_glossary.example.yaml
+  watchlist_path: config/watchlist.yaml
+  taxonomy_path: config/cloud_taxonomy.example.yaml
+  cloud_cache_dir: data/cloud_cache
+
+pkm:
+  root: ./vault
+  resources_subdir: 05_Resources
+  inbox_subdir: 01_Inbox
+  catalog_filename: pkm_master_catalog.md
+  top_k_matches: 8
+  summary_chars: 500
+  relevance_field: relevance
+
+x_cdp:
+  cdp_endpoint: http://127.0.0.1:9222
+  hop0_max_replies: 200
+  hop0_min_score_gate: 5.0
+  hop0_max_candidates_per_tweet: 5
+  hop0_max_candidates_per_batch: 12
+  entity_skip_days: 7
+  thread_skip_days: 7
+  hop1_incremental_days: 7
+  hop1_max_tweets: 50
+  hop1_max_replies: 60
+  hop1_min_keep_score: 6.0
+  hop2_trigger_score: 8.0
+  hop2_max_threads_per_author: 4
+  hop2_max_replies_per_thread: 80
+  max_hops: 2
+  max_requests_per_run: 150
+  min_delay_sec: 1.8
+  max_delay_sec: 4.2
+  backoff_base_sec: 30.0
+  download_media: true
+  media_timeout_sec: 30.0
+  media_max_concurrency: 4
+  media_max_file_bytes: 25000000
+
+scoring:
+  provider: none  # none (default zero-API-cost mode) | openai_compatible | gemini
+  model: gemini-2.5-flash
+  base_url: https://api.openai.com/v1
+  batch_size: 12
+  timeout_sec: 45.0
+  keep_min_score: 6.0
+  high_value_score: 8.0
+  system_prompt: ""  # Optional custom system prompt override for LLM JSON scoring
+
+bundler:
+  max_bundle_bytes: 250000
+  catalog_dir: data/staging/catalog
+
+gdrive:
+  remote: gdrive
+  cloud_root: Research_Cloud
+  rclone_binary: ""  # Optional explicit path; auto-resolves PATH and ~/tools/rclone
+  rclone_config: ""  # Set via RCLONE_CONFIG env var pointing outside this repository
+  index_dir: 00_Index
+  batches_dir: 05_Intel_Batches
+  dossiers_dir: 06_Entity_Dossiers
+  gemini_workspace_dir: 08_Gemini_Workspace
+  stage_dir: data/cloud_stage
+  gdoc_upload_mode: auto  # auto | html | md
+  max_gdoc_markdown_bytes: 900000
+  embed_images_in_gdoc: true
+  max_inline_image_bytes: 1500000
+  max_gdoc_html_bytes: 6000000
+  pkm_max_file_size: 20M
+  pkm_excludes:
+    - ".git/**"
+    - ".obsidian/**"
+    - ".trash/**"
+    - "*.parquet"
+    - "*.feather"
+    - "*.db"
+    - "*.sqlite"
+    - "*.sqlite3"
+    - "*.zip"

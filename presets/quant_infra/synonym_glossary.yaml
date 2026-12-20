@@ -1,0 +1,592 @@
+# Bidirectional EN <-> ZH Quantitative Trading & Low-Latency Infra Synonym Glossary
+# Used by pkm_bridge/matcher.py for bilingual query expansion and rule_filter/rule_scorer.
+# Total groups: 42 (>= 30 required across microstructure, quant_strategy, infra)
+
+groups:
+  # ============================================================
+  # 1. Market Microstructure & Execution (市场微观结构与执行)
+  # ============================================================
+  - id: adverse_selection
+    domain: microstructure
+    terms:
+      - adverse selection
+      - toxicity
+      - order flow toxicity
+      - vpin
+      - toxic flow
+      - informed flow
+      - 逆向选择
+      - 订单流毒性
+      - 毒性流
+      - 信息流
+      - 知情交易
+
+  - id: queue_position
+    domain: microstructure
+    terms:
+      - queue position
+      - queue priority
+      - fill probability
+      - fifo queue
+      - cancel replace
+      - 队列位置
+      - 排队优先级
+      - 盘口敏感度
+      - 成交概率
+      - 排单位置
+
+  - id: orderbook_levels
+    domain: microstructure
+    terms:
+      - orderbook
+      - order book
+      - lob
+      - limit order book
+      - l1
+      - l2
+      - l3
+      - mbo
+      - market by order
+      - depth
+      - 订单簿
+      - 盘口
+      - 盘口深度
+      - 逐笔委托
+      - 合并盘口
+
+  - id: order_flow_imbalance
+    domain: microstructure
+    terms:
+      - ofi
+      - obi
+      - order flow imbalance
+      - book imbalance
+      - trade imbalance
+      - 订单流不平衡
+      - 盘口不平衡
+      - 买卖压力
+      - 委买委卖比
+
+  - id: maker_taker
+    domain: microstructure
+    terms:
+      - maker
+      - taker
+      - maker rebate
+      - taker fee
+      - post only
+      - passive fill
+      - aggressive fill
+      - 挂单
+      - 吃单
+      - 做市返佣
+      - 手续费率
+      - 被动成交
+      - 主动成交
+
+  - id: slippage_impact
+    domain: microstructure
+    terms:
+      - slippage
+      - market impact
+      - price impact
+      - implementation shortfall
+      - execution cost
+      - 滑点
+      - 冲击成本
+      - 市场冲击
+      - 执行成本
+      - 滑点侵蚀
+
+  - id: clock_sync
+    domain: microstructure
+    terms:
+      - clock sync
+      - clock skew
+      - ptp
+      - ntp
+      - causal alignment
+      - timestamp alignment
+      - 时钟同步
+      - 时钟偏移
+      - 因果对齐
+      - 时间戳对齐
+
+  - id: market_making
+    domain: microstructure
+    terms:
+      - market making
+      - market maker
+      - inventory risk
+      - avellaneda stoikov
+      - quote skew
+      - spread capture
+      - 做市
+      - 做市商
+      - 库存风险
+      - 报价偏斜
+      - 价差捕获
+
+  - id: flickering_spoofing
+    domain: microstructure
+    terms:
+      - quote stuffing
+      - flickering
+      - spoofing
+      - phantom liquidity
+      - ghost liquidity
+      - 闪烁报价
+      - 虚假挂单
+      - 撤单率
+      - 抗闪烁
+      - 幽灵流动性
+
+  - id: latency_arbitrage
+    domain: microstructure
+    terms:
+      - latency arbitrage
+      - stale quote
+      - sniping
+      - toxic arbitrage
+      - pick off
+      - 延迟套利
+      - 陈旧报价
+      - 狙击挂单
+      - 被打穿
+
+  - id: microprice
+    domain: microstructure
+    terms:
+      - microprice
+      - fair value
+      - mid price
+      - weighted mid
+      - synthetic fair
+      - 微价格
+      - 公允价值
+      - 中间价
+      - 理论公允价
+
+  - id: liquidity_fragmentation
+    domain: microstructure
+    terms:
+      - liquidity fragmentation
+      - consolidated book
+      - cross venue
+      - smart order router
+      - sor
+      - 流动性碎片化
+      - 跨所盘口
+      - 智能路由
+      - 跨交易所
+
+  - id: liquidation_cascade
+    domain: microstructure
+    terms:
+      - liquidation
+      - liquidation cascade
+      - adl
+      - auto deleveraging
+      - margin call
+      - 强平
+      - 爆仓级联
+      - 自动减仓
+      - 强平瀑布
+
+  - id: volatility_regime
+    domain: microstructure
+    terms:
+      - regime switch
+      - volatility clustering
+      - jump diffusion
+      - realized volatility
+      - 状态切换
+      - 波动率聚集
+      - 跳跃扩散
+      - 实际波动率
+
+  # ============================================================
+  # 2. Quant Strategy Research (量化策略研究)
+  # ============================================================
+  - id: funding_rate
+    domain: quant_strategy
+    terms:
+      - funding rate
+      - perpetual swap
+      - perp funding
+      - funding arb
+      - 资金费率
+      - 永续合约
+      - 费率套利
+      - 永续基差
+
+  - id: basis_carry
+    domain: quant_strategy
+    terms:
+      - basis
+      - cash and carry
+      - carry trade
+      - contango
+      - backwardation
+      - term structure
+      - 期现套利
+      - 基差
+      - 展期收益
+      - 远期曲线
+      - 正向市场
+      - 反向市场
+
+  - id: lead_lag
+    domain: quant_strategy
+    terms:
+      - lead-lag
+      - lead lag
+      - price discovery
+      - cross market lead
+      - cross exchange
+      - 领先滞后
+      - 价格发现
+      - 内外盘
+      - 跨市场引导
+
+  - id: cex_dex_arb
+    domain: quant_strategy
+    terms:
+      - cex-dex
+      - cex dex
+      - amm
+      - clmm
+      - mev
+      - lvr
+      - loss versus rebalancing
+      - impermanent loss
+      - arbitrage
+      - 链上套利
+      - 无常损失
+      - 跨所套利
+
+  - id: prediction_markets
+    domain: quant_strategy
+    terms:
+      - prediction market
+      - polymarket
+      - kalshi
+      - binary option
+      - clob
+      - predict.fun
+      - 预测市场
+      - 事件合约
+      - 二元期权
+      - 条件代币
+
+  - id: commodities_metals
+    domain: quant_strategy
+    terms:
+      - commodity
+      - precious metals
+      - gold silver
+      - comex
+      - shfe
+      - inner outer spread
+      - 商品期货
+      - 贵金属
+      - 内外盘价差
+      - 黄金白银
+
+  - id: power_energy_trading
+    domain: quant_strategy
+    terms:
+      - power trading
+      - electricity market
+      - energy derivatives
+      - lmp
+      - locational marginal price
+      - spark spread
+      - virtual bidding
+      - 电力交易
+      - 电力现货
+      - 能源衍生品
+      - 节点电价
+      - 虚拟竞价
+
+  - id: alpha_factors
+    domain: quant_strategy
+    terms:
+      - alpha factor
+      - information coefficient
+      - ic
+      - rank ic
+      - factor decay
+      - 因子
+      - 信息系数
+      - 因子衰减
+      - 截面因子
+      - 高频因子
+
+  - id: walk_forward_oos
+    domain: quant_strategy
+    terms:
+      - walk-forward
+      - walk forward
+      - out of sample
+      - oos
+      - purged cv
+      - overfitting
+      - 样本外
+      - 滚动验证
+      - 过拟合
+      - 样本内
+
+  - id: backtest_accounting
+    domain: quant_strategy
+    terms:
+      - backtest
+      - shadow trading
+      - paper trading
+      - accounting reconciliation
+      - friction modeling
+      - replay parity
+      - 回测
+      - 账目闭合
+      - 影子盘
+      - 摩擦建模
+      - 实盘一致性
+
+  - id: stat_arb
+    domain: quant_strategy
+    terms:
+      - statistical arbitrage
+      - stat arb
+      - cointegration
+      - pairs trading
+      - mean reversion
+      - 统计套利
+      - 协整
+      - 配对交易
+      - 均值回归
+
+  - id: momentum_trend
+    domain: quant_strategy
+    terms:
+      - momentum
+      - trend following
+      - breakout
+      - cta
+      - 动量
+      - 趋势跟踪
+      - 突破策略
+
+  - id: options_vol
+    domain: quant_strategy
+    terms:
+      - implied volatility
+      - vol surface
+      - gamma scalping
+      - delta hedging
+      - skew
+      - 隐含波动率
+      - 波动率曲面
+      - 伽马剥头皮
+      - 期权对冲
+
+  - id: portfolio_kelly
+    domain: quant_strategy
+    terms:
+      - kelly criterion
+      - position sizing
+      - drawdown
+      - sharpe ratio
+      - sortino
+      - 凯利公式
+      - 仓位管理
+      - 最大回撤
+      - 夏普比率
+
+  - id: futures_roll
+    domain: quant_strategy
+    terms:
+      - futures
+      - roll yield
+      - open interest
+      - margin
+      - 期货
+      - 持仓量
+      - 移仓换月
+      - 保证金
+
+  # ============================================================
+  # 3. Low-Latency & Trading System Infra (低延迟与交易系统 Infra)
+  # ============================================================
+  - id: rust_async_engine
+    domain: infra
+    terms:
+      - rust
+      - tokio
+      - async runtime
+      - zero copy
+      - zero-copy
+      - rkyv
+      - 异步执行引擎
+      - 零拷贝
+      - 内存布局
+
+  - id: lockfree_concurrency
+    domain: infra
+    terms:
+      - lock-free
+      - lock free
+      - spsc
+      - mpsc
+      - ring buffer
+      - disruptor
+      - false sharing
+      - cache line
+      - 无锁并发
+      - 环形缓冲区
+      - 伪共享
+      - 缓存行
+
+  - id: websocket_racing
+    domain: infra
+    terms:
+      - websocket
+      - rpc
+      - sbe
+      - fix protocol
+      - multi-path racing
+      - coalescing
+      - 多路竞速
+      - 长连接
+      - 报文合并
+      - 断线重连
+
+  - id: tick_storage
+    domain: infra
+    terms:
+      - tick data
+      - arcticdb
+      - lmdb
+      - duckdb
+      - clickhouse
+      - parquet
+      - time series
+      - wal
+      - Tick录制
+      - 时序库
+      - 列式存储
+      - 预写日志
+
+  - id: rate_limit_watchdog
+    domain: infra
+    terms:
+      - rate limit
+      - token bucket
+      - circuit breaker
+      - exponential backoff
+      - watchdog
+      - 限频状态机
+      - 令牌桶
+      - 熔断
+      - 指数退避
+      - 看门狗
+
+  - id: network_colocation
+    domain: infra
+    terms:
+      - colocation
+      - kernel bypass
+      - dpdk
+      - solarflare
+      - p99 latency
+      - tail latency
+      - rtt
+      - 托管机房
+      - 内核旁路
+      - 尾延迟
+      - 往返延迟
+
+  - id: oms_ems
+    domain: infra
+    terms:
+      - oms
+      - ems
+      - order management
+      - execution engine
+      - state machine
+      - reconciliation
+      - 订单管理
+      - 执行引擎
+      - 状态机
+      - 对账
+
+  - id: python_performance
+    domain: infra
+    terms:
+      - polars
+      - numba
+      - cython
+      - pyo3
+      - arrow
+      - simd
+      - 向量化
+      - 性能剖析
+      - 内存零拷贝
+
+  - id: profiling_observability
+    domain: infra
+    terms:
+      - flamegraph
+      - perf
+      - profiling
+      - latency histogram
+      - hdrhistogram
+      - jitter
+      - 火焰图
+      - 延迟分布
+      - 抖动
+
+  - id: crypto_signing
+    domain: infra
+    terms:
+      - ed25519
+      - eip712
+      - secp256k1
+      - order signing
+      - nonce management
+      - 离线签名
+      - 签名延迟
+      - 序列号管理
+
+  - id: risk_controls
+    domain: infra
+    terms:
+      - pre-trade risk
+      - kill switch
+      - fat finger
+      - position limit
+      - 事前风控
+      - 紧急撤单
+      - 仓位上限
+
+  - id: feed_coalescing
+    domain: infra
+    terms:
+      - mdc
+      - market data collector
+      - feed handler
+      - deduplication
+      - snapshot delta
+      - 行情采集
+      - 增量快照
+      - 去重合并
+
+  - id: deterministic_replay
+    domain: infra
+    terms:
+      - deterministic replay
+      - event loop
+      - simulation engine
+      - 1:1 replay
+      - 确定性回放
+      - 仿真引擎
+      - 逐笔回放

@@ -1,0 +1,37 @@
+# Runtime data & state (never commit)
+data/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local private configs (keep real credentials outside the repository)
+.env
+.env.*
+!.env.example
+config/config.yaml
+config/config.local.yaml
+config/watchlist.yaml
+config/cloud_taxonomy.yaml
+config/synonym_glossary.yaml
+*.pem
+*.key
+*rclone*.conf
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
