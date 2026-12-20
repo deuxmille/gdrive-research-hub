@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from grh.config import AppConfig, PathsConfig, PKMConfig
+from grh.config import AppConfig, BundlerConfig, PathsConfig, PKMConfig
 from grh.pkm_bridge.guard import (
     PKMBoundaryViolationError,
     assert_allowed_pkm_write_path,
@@ -109,6 +109,7 @@ tags: [#resource, #检索增强生成, #混合检索, #消融实验]
             glossary_path=str(repo_root / "config" / "synonym_glossary.example.yaml"),
         ),
         pkm=PKMConfig(root=str(pkm)),
+        bundler=BundlerConfig(catalog_dir=str(tmp_path / "data" / "staging" / "catalog")),
     )
     indexer = PKMIndexer(cfg)
     docs, counts = indexer.scan(write_outputs=True)

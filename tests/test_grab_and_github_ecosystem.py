@@ -17,7 +17,8 @@ from grh.collectors.x_cdp import (
     _merge_intel_item,
     parse_tweet_node,
 )
-from grh.grab import format_grab_digest, infer_category_and_slug
+from grh.config import GrabCategoryRule, GrabConfig, load_config
+from grh.grab import _resolve_profile_dir, format_grab_digest, infer_category_and_slug
 from grh.models import EngagementMetrics, IntelItem, ScoreResult
 
 
@@ -358,3 +359,53 @@ def test_format_grab_digest_is_compact_and_valid_json() -> None:
     parsed = json.loads(raw_json)
     assert parsed["handle"] == "alice_research"
     assert parsed["counts"]["items"] == 121
+
+
+def test_infer_category_and_slug_with_declarative_grab_rules() -> None:
+    grab_cfg = GrabConfig(
+        default_category="general_notes",
+        default_slug_prefix="gen_ref",
+        category_rules=[
+            GrabCategoryRule(
+                pattern=r"\b(hardware|fpga|asic|gpu)\b",
+                category="hardware_bench",
+                slug_prefix="hw_ref",
+            ),
+            GrabCategoryRule(
+                pattern=r"\b(bio|protein|genomics)\b",
+                category="bio_eval",
+                slug_prefix="bio_ref",
+            ),
+        ],
+    )
+    assert infer_category_and_slug("alice_hw", "FPGA latency bench", grab_cfg=grab_cfg) == (
+        "hardware_bench",
+        "hw_ref_alice_hw",
+    )
+    assert infer_category_and_slug("@bob_bio", "protein folding", grab_cfg=grab_cfg) == (
+        "bio_eval",
+        "bio_ref_bob_bio",
+    )
+    assert infer_category_and_slug("carol_misc", "reading list", grab_cfg=grab_cfg) == (
+        "general_notes",
+        "gen_ref_carol_misc",
+    )
+    assert infer_category_and_slug(
+        "alice_hw", "reading list", category="hardware_bench", grab_cfg=grab_cfg
+    ) == ("hardware_bench", "hw_ref_alice_hw")
+    assert infer_category_and_slug(
+        "dave_bio", "protein folding", slug="custom-batch", grab_cfg=grab_cfg
+    ) == ("bio_eval", "custom_batch")
+
+
+def test_resolve_profile_dir_and_config_env_override(tmp_path: Path, monkeypatch) -> None:
+    custom_dir = tmp_path / "custom-profile"
+    assert not custom_dir.exists()
+    resolved = _resolve_profile_dir(str(custom_dir))
+    assert resolved == custom_dir
+    assert custom_dir.is_dir()
+
+    monkeypatch.setenv("CDP_PROFILE_DIR", str(custom_dir))
+    monkeypatch.delenv("GRH_CONFIG", raising=False)
+    cfg = load_config(repo_root=tmp_path)
+    assert cfg.x_cdp.cdp_profile_dir == str(custom_dir)

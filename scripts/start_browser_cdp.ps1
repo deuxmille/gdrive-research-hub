@@ -11,7 +11,7 @@
 [CmdletBinding()]
 param(
     [int]$Port = 9222,
-    [string]$ProfileDir = (Join-Path $env:LOCALAPPDATA "grh-cdp-profile"),
+    [string]$ProfileDir = $(if ($env:CDP_PROFILE_DIR) { $env:CDP_PROFILE_DIR } else { Join-Path $env:LOCALAPPDATA "grh-cdp-profile" }),
     [string]$StartUrl = "https://x.com/home",
     [ValidateSet("auto", "chrome", "edge")]
     [string]$Browser = "auto"

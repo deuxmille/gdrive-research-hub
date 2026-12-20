@@ -44,6 +44,7 @@ class PKMConfig(BaseModel):
 
 class XCDPConfig(BaseModel):
     cdp_endpoint: str = "http://127.0.0.1:9222"
+    cdp_profile_dir: str = ""
     hop0_max_replies: int = 200
     hop0_min_score_gate: float = 5.0
     hop0_max_candidates_per_tweet: int = 5
@@ -116,6 +117,18 @@ class GDriveConfig(BaseModel):
     )
 
 
+class GrabCategoryRule(BaseModel):
+    pattern: str
+    category: str
+    slug_prefix: str = "ref"
+
+
+class GrabConfig(BaseModel):
+    default_category: str = "research"
+    default_slug_prefix: str = "ref"
+    category_rules: list[GrabCategoryRule] = Field(default_factory=list)
+
+
 class AppConfig(BaseModel):
     repo_root: Path = Field(default_factory=get_default_repo_root)
     paths: PathsConfig = Field(default_factory=PathsConfig)
@@ -124,6 +137,7 @@ class AppConfig(BaseModel):
     scoring: ScoringConfig = Field(default_factory=ScoringConfig)
     bundler: BundlerConfig = Field(default_factory=BundlerConfig)
     gdrive: GDriveConfig = Field(default_factory=GDriveConfig)
+    grab: GrabConfig = Field(default_factory=GrabConfig)
 
     def resolve_path(self, raw_path: str | Path) -> Path:
         p = Path(raw_path)
@@ -234,6 +248,8 @@ def load_config(config_path: str | Path | None = None, repo_root: Path | None = 
         cfg.gdrive.rclone_config = env_rclone_cfg
     if env_cdp := os.environ.get("CDP_ENDPOINT", "").strip():
         cfg.x_cdp.cdp_endpoint = env_cdp
+    if env_cdp_profile := os.environ.get("CDP_PROFILE_DIR", "").strip():
+        cfg.x_cdp.cdp_profile_dir = env_cdp_profile
     if env_provider := os.environ.get("LLM_PROVIDER", "").strip():
         cfg.scoring.provider = env_provider
     if env_key := os.environ.get("LLM_API_KEY", "").strip():

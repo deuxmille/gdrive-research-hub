@@ -23,6 +23,7 @@ pkm:
 
 x_cdp:
   cdp_endpoint: http://127.0.0.1:9222
+  cdp_profile_dir: ""  # Optional isolated Chrome/Edge user-data-dir (or CDP_PROFILE_DIR env var)
   hop0_max_replies: 200
   hop0_min_score_gate: 5.0
   hop0_max_candidates_per_tweet: 5
@@ -86,3 +87,8 @@ gdrive:
     - "*.sqlite"
     - "*.sqlite3"
     - "*.zip"
+
+grab:
+  default_category: research
+  default_slug_prefix: ref
+  category_rules: []

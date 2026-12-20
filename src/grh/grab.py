@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 import httpx
 
 from grh.collectors.x_cdp import check_cdp_status
-from grh.config import AppConfig
+from grh.config import AppConfig, GrabConfig
 from grh.models import IntelItem
 
 AI_NOTE_RE = re.compile(
@@ -44,14 +44,27 @@ def infer_category_and_slug(
     note: str = "",
     category: str = "auto",
     slug: str = "auto",
+    grab_cfg: GrabConfig | None = None,
 ) -> tuple[str, str]:
     """Deterministically infer Watchlist category and batch slug from note/tag."""
     h_part = _sanitize_slug_part(handle.lstrip("@"))
     note_str = (note or "").strip()
 
+    default_cat = grab_cfg.default_category if grab_cfg else "research"
+    default_prefix = _sanitize_slug_part(grab_cfg.default_slug_prefix) if grab_cfg else "ref"
+    rules = grab_cfg.category_rules if grab_cfg else []
+
     cat_norm = (category or "auto").strip()
     if cat_norm.lower() == "auto" or not cat_norm:
-        if AI_NOTE_RE.search(note_str):
+        if rules:
+            resolved_cat = default_cat
+            prefix = default_prefix
+            for rule in rules:
+                if re.search(rule.pattern, note_str, re.IGNORECASE):
+                    resolved_cat = rule.category
+                    prefix = _sanitize_slug_part(rule.slug_prefix)
+                    break
+        elif AI_NOTE_RE.search(note_str):
             resolved_cat = "ai_research"
             prefix = "ai_ref"
         elif INFRA_NOTE_RE.search(note_str):
@@ -61,19 +74,27 @@ def infer_category_and_slug(
             resolved_cat = "quant_research"
             prefix = "quant_ref"
         else:
-            resolved_cat = "research"
-            prefix = "ref"
+            resolved_cat = default_cat
+            prefix = default_prefix
     else:
         resolved_cat = cat_norm
         low = resolved_cat.lower()
-        if "ai" in low or "ml" in low or "llm" in low:
+        matched_prefix: str | None = None
+        for rule in rules:
+            rule_prefix = _sanitize_slug_part(rule.slug_prefix)
+            if rule.category.lower() == low or rule_prefix == low:
+                matched_prefix = rule_prefix
+                break
+        if matched_prefix:
+            prefix = matched_prefix
+        elif "ai" in low or "ml" in low or "llm" in low:
             prefix = "ai_ref"
         elif "infra" in low or "system" in low:
             prefix = "infra_ref"
         elif "quant" in low or "market" in low or low == "mm":
             prefix = "quant_ref"
         else:
-            prefix = "ref"
+            prefix = default_prefix
 
     slug_norm = (slug or "auto").strip()
     if slug_norm.lower() == "auto" or not slug_norm:
@@ -126,7 +147,12 @@ def _find_browser_executable() -> Path | None:
     return None
 
 
-def _resolve_profile_dir() -> Path:
+def _resolve_profile_dir(configured_dir: str = "") -> Path:
+    custom = configured_dir.strip()
+    if custom:
+        profile = Path(custom).expanduser()
+        profile.mkdir(parents=True, exist_ok=True)
+        return profile
     if os.name == "nt":
         local_app = os.environ.get("LOCALAPPDATA", "").strip()
         base = Path(local_app) if local_app else Path.home() / "AppData" / "Local"
@@ -204,7 +230,7 @@ class ManagedCdpSession:
         if browser_exe is None:
             raise RuntimeError("Could not locate Chrome or Edge executable for isolated CDP launch.")
 
-        profile_dir = _resolve_profile_dir()
+        profile_dir = _resolve_profile_dir(self.cfg.x_cdp.cdp_profile_dir)
         cmd = [
             str(browser_exe),
             f"--remote-debugging-port={target_port}",

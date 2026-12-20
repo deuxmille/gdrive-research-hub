@@ -884,7 +884,11 @@ def grab(
     note_clean = note.strip()
 
     resolved_category, resolved_slug = infer_category_and_slug(
-        handle, note=note_clean, category=category, slug=slug
+        handle,
+        note=note_clean,
+        category=category,
+        slug=slug,
+        grab_cfg=cfg.grab,
     )
 
     if not no_watchlist:
