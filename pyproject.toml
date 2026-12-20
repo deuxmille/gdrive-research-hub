@@ -34,6 +34,11 @@ dev = [
 grh = "grh.cli:app"
 gdrive-research-hub = "grh.cli:app"
 
+[project.urls]
+Homepage = "https://github.com/deuxmille/gdrive-research-hub"
+Repository = "https://github.com/deuxmille/gdrive-research-hub"
+Issues = "https://github.com/deuxmille/gdrive-research-hub/issues"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/grh"]
 

@@ -57,7 +57,7 @@ Google Drive (`${RCLONE_REMOTE}:Research_Cloud/`)
 ### 1. Install
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/deuxmille/gdrive-research-hub.git
 cd gdrive-research-hub
 uv sync
 ```
