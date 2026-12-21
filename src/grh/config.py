@@ -148,6 +148,10 @@ class AppConfig(BaseModel):
         return Path(self.pkm.root).resolve()
 
     @property
+    def data_dir_path(self) -> Path:
+        return self.resolve_path(self.paths.data_dir)
+
+    @property
     def state_db_path(self) -> Path:
         return self.resolve_path(self.paths.state_db)
 

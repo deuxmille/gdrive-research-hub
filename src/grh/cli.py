@@ -43,6 +43,7 @@ from grh.grab import (
     format_grab_digest,
     infer_category_and_slug,
 )
+from grh.local_overview import build_local_overview_markdown, build_unified_search_docs
 from grh.models import EntityProfile, IntelItem, IntelThread, PKMDocument
 from grh.pkm_bridge.guard import assert_read_only_pkm_path
 from grh.pkm_bridge.indexer import PKMIndexer
@@ -366,18 +367,30 @@ def cloud_tree(
 def cloud_search(
     query: str = typer.Argument(..., help="Bilingual EN/ZH search query."),
     top_k: int = typer.Option(10, "--top-k", min=1, max=50, help="Number of results to show."),
+    scope: str = typer.Option(
+        "all",
+        "--scope",
+        help="Search scope: all (catalog + local intel/dossiers/SQLite), catalog, or intel.",
+    ),
+    min_score: float = typer.Option(
+        5.0,
+        "--min-score",
+        min=0.0,
+        max=10.0,
+        help="Minimum SQLite item score included when scope includes intel.",
+    ),
     config_file: Optional[Path] = typer.Option(None, "--config", help="Optional YAML config path."),
 ) -> None:
-    """Search the cached Cloud Catalog Index with bilingual BM25 + synonym expansion."""
+    """Search Cloud Catalog + local intel batches, entity dossiers, and SQLite items with bilingual BM25."""
     cfg = load_config(config_file)
-    indexer = PKMIndexer(cfg)
-    docs: list[PKMDocument]
-    if indexer.cloud_index_cache_path.exists():
-        raw = json.loads(indexer.cloud_index_cache_path.read_text(encoding="utf-8"))
-        docs = [PKMDocument.model_validate(item) for item in raw]
-    else:
-        console.print("[yellow]cloud_catalog_index.json not found; falling back to local index/scan.[/yellow]")
-        docs = indexer.load_cached_or_scan()
+    try:
+        docs = build_unified_search_docs(cfg, scope=scope, min_item_score=min_score)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+
+    if not docs:
+        console.print("[yellow]No indexed documents found for the requested scope.[/yellow]")
+        return
 
     matcher = PKMMatcher(cfg, docs)
     matches = matcher.match_query(query, top_k=top_k)
@@ -385,22 +398,57 @@ def cloud_search(
         console.print("[yellow]No matching documents found.[/yellow]")
         return
 
-    table = Table(title=f"Cloud Search Results for '{query}'")
+    table = Table(title=f"Unified Search Results for '{query}' (scope={scope})")
     table.add_column("Score", justify="right", style="green")
-    table.add_column("Cloud Path", style="cyan")
+    table.add_column("Source", style="magenta")
+    table.add_column("Cloud / Local Path", style="cyan")
     table.add_column("Title")
     table.add_column("Matched Terms")
     for m in matches:
+        src = str(m.document.frontmatter.get("grh_source") or "catalog")
         table.add_row(
             f"{m.score:.2f}",
+            src,
             m.document.rel_path,
-            m.document.title[:60],
+            m.document.title[:65],
             ", ".join(m.matched_terms[:6]),
         )
     console.print(table)
-    console.print(
-        f'Fetch any file on demand with: [cyan]uv run grh cloud fetch "{matches[0].document.rel_path}"[/cyan]'
-    )
+    top_src = str(matches[0].document.frontmatter.get("grh_source") or "catalog")
+    if top_src == "catalog":
+        console.print(
+            f'Fetch any cloud doc on demand with: [cyan]grh cloud fetch "{matches[0].document.rel_path}"[/cyan]'
+        )
+    elif matches[0].document.frontmatter.get("local_path"):
+        console.print(
+            f"Top local Markdown: [cyan]{matches[0].document.frontmatter['local_path']}[/cyan]"
+        )
+    elif matches[0].document.frontmatter.get("url"):
+        console.print(
+            f"Top item URL: [cyan]{matches[0].document.frontmatter['url']}[/cyan]"
+        )
+
+
+@cloud_app.command("overview")
+def cloud_overview(
+    output: Optional[Path] = typer.Option(
+        None,
+        "--output",
+        "-o",
+        help="Output Markdown path (defaults to <data_dir>/GRH_CLOUD_OVERVIEW.md).",
+    ),
+    config_file: Optional[Path] = typer.Option(None, "--config", help="Optional YAML config path."),
+) -> None:
+    """Generate a unified local Markdown overview dashboard of cloud catalog, batches, and dossiers."""
+    cfg = load_config(config_file)
+    out_path, counts = build_local_overview_markdown(cfg, output_path=output)
+    table = Table(title=f"GRH Local Overview Generated: {out_path.name}")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Count", justify="right", style="green")
+    for k, v in counts.items():
+        table.add_row(k, str(v))
+    console.print(table)
+    console.print(f"[green]Overview written:[/green] {out_path}")
 
 
 @cloud_app.command("fetch")
@@ -520,6 +568,13 @@ def _finalize_and_publish_batch(
         )
     else:
         console.print("[yellow]--no-upload set:[/yellow] skipped Google Drive projection.")
+
+    try:
+        overview_path, _ = build_local_overview_markdown(cfg)
+        compiled["overview_path"] = str(overview_path)
+    except Exception as exc:
+        all_warnings.append(f"Local overview refresh skipped: {exc}")
+        console.print(f"[yellow]Local overview refresh skipped:[/yellow] {exc}")
 
     return compiled
 
