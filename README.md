@@ -5,6 +5,7 @@
     <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md"><strong>简体中文</strong></a>
   </p>
   <p>
+    <a href="https://github.com/deuxmille/gdrive-research-hub/actions/workflows/ci.yml"><img src="https://github.com/deuxmille/gdrive-research-hub/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-248a3d.svg" alt="MIT License" /></a>
     <img src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg" alt="Python 3.11+" />
     <img src="https://img.shields.io/badge/Default_API_Cost-%240-0071e3.svg" alt="Zero API Cost" />
