@@ -1,6 +1,16 @@
-# gdrive-research-hub (`grh`)
-
-> **Zero-API-cost personal research hub**: curate local PKM notes and multi-source intel into lossless Google Docs + original media on Google Drive for **Gemini App** and **NotebookLM** co-research.
+<div align="center">
+  <h1>gdrive-research-hub (<code>grh</code>)</h1>
+  <p><strong>Zero-API-cost personal research hub: curate local PKM notes and multi-source intel into lossless Google Docs + original media on Google Drive for Gemini App and NotebookLM co-research.</strong></p>
+  <p>
+    <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  </p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-248a3d.svg" alt="MIT License" /></a>
+    <img src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg" alt="Python 3.11+" />
+    <img src="https://img.shields.io/badge/Default_API_Cost-%240-0071e3.svg" alt="Zero API Cost" />
+    <a href="https://afdian.com/a/deuxmille"><img src="https://img.shields.io/badge/Afdian_%E7%88%B1%E5%8F%91%E7%94%B5-deuxmille-946ce6.svg" alt="Afdian" /></a>
+  </p>
+</div>
 
 *Named `grh` — a quiet nod to the Grand Riemann Hypothesis: unifying scattered research signals into one structured cloud workspace.*
 
@@ -178,3 +188,22 @@ All tests use isolated temporary directories (`tmp_path`) and synthetic fixtures
 ## License
 
 [MIT](LICENSE) — all runtime dependencies use permissive licenses (MIT, BSD, Apache-2.0, MPL-2.0). PDF extraction uses BSD-3-Clause `pypdf` (no GPL/AGPL dependencies).
+
+---
+
+## More Open-Source Projects by `deuxmille`
+
+- **[`fotoshelf-core`](https://github.com/deuxmille/fotoshelf-core)** *(Rust, MIT)* — Pure-Rust, zero-network, copy-only photo & video organizer engine with SHA-256 dedup, 29,078 offline cities, and NTFS/APFS hardlinks.
+- **[`grepos`](https://github.com/deuxmille/grepos)** *(Node.js, MIT)* — Zero-server `.mailbox/` workflow CLI, native Antigravity hooks, Sidecar auto-wakeup, and `ProgressGate` for multi-repo Gemini Desktop + Antigravity orchestration.
+
+<!-- AFDIAN_SUPPORT:START:en -->
+---
+
+## Support & Creator (爱发电)
+
+[![Afdian 爱发电](https://img.shields.io/badge/Afdian_%E7%88%B1%E5%8F%91%E7%94%B5-deuxmille-946ce6?style=for-the-badge)](https://afdian.com/a/deuxmille)
+
+If you find this project helpful, you can support ongoing development ("buy me some token") via **Afdian (爱发电 · WeChat Pay / Alipay)**:
+
+- **Afdian Creator Page (爱发电创作者主页)**: [https://afdian.com/a/deuxmille](https://afdian.com/a/deuxmille)
+<!-- AFDIAN_SUPPORT:END:en -->
